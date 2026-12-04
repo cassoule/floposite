@@ -90,6 +90,14 @@
               hide-details
               density="compact"
             />
+            <v-switch
+              v-model="form.isBeta"
+              label="Bêta"
+              color="#c77dff"
+              inset
+              hide-details
+              density="compact"
+            />
           </div>
         </div>
       </v-card-text>
@@ -163,6 +171,7 @@ export default {
         isAkhy: false,
         isAdmin: false,
         isDev: false,
+        isBeta: false,
       },
       saving: false,
     }
@@ -182,6 +191,7 @@ export default {
         this.form.isAkhy = user.isAkhy === 1
         this.form.isAdmin = user.isAdmin === 1
         this.form.isDev = user.isDev === 1
+        this.form.isBeta = user.isBeta === 1
       }
     },
     modelValue(val) {
@@ -191,6 +201,7 @@ export default {
         this.form.isAkhy = this.user.isAkhy === 1
         this.form.isAdmin = this.user.isAdmin === 1
         this.form.isDev = this.user.isDev === 1
+        this.form.isBeta = this.user.isBeta === 1
       }
     },
   },
@@ -207,6 +218,7 @@ export default {
           isAkhy: this.form.isAkhy,
           isAdmin: this.form.isAdmin,
           isDev: this.form.isDev,
+          isBeta: this.form.isBeta,
         })
         this.$emit('saved', response.data.user)
         this.showSuccessToast('Utilisateur mis à jour avec succès !')

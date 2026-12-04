@@ -73,11 +73,15 @@
               <v-chip v-if="expandedUser.isDev === 1" size="x-small" color="success" variant="tonal"
                 >Dev</v-chip
               >
+              <v-chip v-if="expandedUser.isBeta === 1" size="x-small" color="purple" variant="tonal"
+                >Bêta</v-chip
+              >
               <span
                 v-if="
                   expandedUser.isAkhy !== 1 &&
                   expandedUser.isAdmin !== 1 &&
-                  expandedUser.isDev !== 1
+                  expandedUser.isDev !== 1 &&
+                  expandedUser.isBeta !== 1
                 "
                 class="info-value"
                 style="font-size: 0.85rem"

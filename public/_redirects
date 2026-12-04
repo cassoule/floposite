@@ -1,1 +1,3 @@
+# FlopoDrive: its own Netlify site, served here under /drive/ (before the SPA catch-all).
+/drive/*  https://flopodrive.netlify.app/:splat  200!
 /*    /index.html   200
