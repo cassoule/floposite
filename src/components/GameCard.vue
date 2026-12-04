@@ -16,6 +16,13 @@ export default {
       default: null,
     },
   },
+  methods: {
+    open() {
+      // A game with its own site (href) is a plain link, not a Vue route.
+      if (this.game.href) window.location.assign(this.game.href)
+      else this.$router.push('/' + this.game.route)
+    },
+  },
 }
 </script>
 
@@ -35,7 +42,7 @@ export default {
       border-radius: 0px !important;
       border: none !important;
     "
-    @click="$router.push('/' + game.route)"
+    @click="open"
   >
     <v-card-title>
       {{ game.name }}
@@ -45,8 +52,8 @@ export default {
           :key="chip"
           size="small"
           :class="chip === 'Daily' ? 'daily-chip' : ''"
-          :variant="chip === 'New' ? 'flat' : 'tonal'"
-          :base-color="chip === 'New' ? 'red' : ''"
+          :variant="chip === 'New' || chip === 'Bêta' ? 'flat' : 'tonal'"
+          :base-color="chip === 'New' ? 'red' : chip === 'Bêta' ? 'purple' : ''"
           >{{ chip }}</v-chip
         >
       </v-chip-group>
@@ -80,7 +87,7 @@ export default {
           variant="flat"
           rounded="lg"
           style="border-radius: 10px !important"
-          @click="$router.push('/' + game.route)"
+          @click.stop="open"
         />
       </div>
     </v-card-item>

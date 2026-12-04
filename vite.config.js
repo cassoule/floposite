@@ -19,4 +19,11 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
+  server: {
+    proxy: {
+      // FlopoDrive in development: its own Vite server (flopodrive: pnpm dev, port 5174),
+      // served here under /drive/ like in production, so it sees the same localStorage.
+      '/drive': { target: 'http://localhost:5174', ws: true },
+    },
+  },
 })

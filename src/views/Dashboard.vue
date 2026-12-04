@@ -25,7 +25,7 @@
 
     <v-main class="w-100" style="position: relative; min-height: 100vh">
       <div v-if="user && !mounting" class="w-100 user-tab">
-        <game-cards-row :user="user" :games="games" @daily-claim="handleDailyQuery" />
+        <game-cards-row :user="user" :games="visibleGames" @daily-claim="handleDailyQuery" />
 
         <v-tabs
           v-model="tab"
@@ -229,6 +229,17 @@ export default {
           chips: ['New', 'Daily', 'Solo', 'Coins'],
         },
         {
+          name: 'FlopoDrive',
+          description:
+            'Course de voitures en 3D sur des circuits générés : contre-la-montre, fantômes et multijoueur.',
+          // Its own site, proxied under /drive/ (not a Vue route).
+          href: '/drive/',
+          class: 'drive-action-card',
+          chips: ['Bêta', 'Solo', 'Multi'],
+          // Closed beta: only users with the Bêta role see it.
+          beta: true,
+        },
+        {
           name: 'Puissance 4',
           description:
             'Joue une partie de puissance 4 contre un autre joueur, mais attention à ton FlopoRank.',
@@ -291,6 +302,9 @@ export default {
   },
 
   computed: {
+    visibleGames() {
+      return this.games.filter((g) => !g.beta || this.user?.isBeta === 1)
+    },
     inventoryValue() {
       if (!this.user_inventory) return 0
       let sum = 0
@@ -1049,6 +1063,11 @@ button:disabled {
   background: url('/game_illu_sudoku.png') no-repeat center center;
   background-size: 50% auto;
 }
+.drive-action-card::after {
+  background: url('/game_illu_drive.png') no-repeat center center;
+  background-size: 50% auto;
+}
+
 .mots-fleches-action-card::after {
   background: url('/game_illu_mots_fleches.png') no-repeat center center;
   background-size: 45% auto;
